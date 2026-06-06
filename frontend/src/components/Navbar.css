@@ -1,0 +1,90 @@
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 2rem;
+  background: rgba(9, 17, 31, 0.80);
+  border-bottom: 1px solid rgba(46, 204, 113, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.40);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Brand */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navbar-brand-icon {
+  font-size: 1.4rem;
+  filter: drop-shadow(0 0 10px rgba(46,204,113,0.6));
+  animation: brandFloat 3.5s ease-in-out infinite;
+}
+.navbar-brand-text span {
+  color: #2ecc71;
+  text-shadow: 0 0 18px rgba(46,204,113,0.5);
+}
+
+@keyframes brandFloat {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-4px); }
+}
+
+/* Nav Links */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.navbar-links a {
+  color: rgba(232, 240, 254, 0.65);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: all 0.25s cubic-bezier(0.25,0.8,0.25,1);
+  position: relative;
+}
+
+.navbar-links a:hover {
+  color: #2ecc71;
+  background: rgba(46,204,113,0.10);
+  border-color: rgba(46,204,113,0.22);
+}
+
+/* Active link styling injected via inline style from Navbar.jsx,
+   we also style the active class here as a fallback */
+.navbar-links a.active,
+.navbar-links a[aria-current="page"] {
+  color: #2ecc71 !important;
+  background: rgba(46,204,113,0.12);
+  border-color: rgba(46,204,113,0.30);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .navbar-shell {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  .navbar-links { justify-content: center; }
+}
